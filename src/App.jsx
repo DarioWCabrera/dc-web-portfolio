@@ -44,6 +44,7 @@ import dritoMarca from './assets/drito-marca.webp'
 import invitationOlivia from './assets/invitation-olivia.jpg'
 import invitationClari from './assets/invitation-clari.jpg'
 import invitationWedding from './assets/invitation-wedding.png'
+import capacitaCover from './assets/capacita-t-cover.png'
 
 const CONTACT = {
   whatsapp: 'https://wa.me/5492983419423?text=Hola%20Dario%2C%20vi%20tu%20portfolio%20de%20DC%20Web%20y%20quisiera%20consultarte%20por%20una%20p%C3%A1gina%20web.',
@@ -58,6 +59,9 @@ const PRODUCT_LINKS = {
   clariInvitation: 'https://clari-xv-demo.pages.dev/',
   weddingInvitation: 'https://casamiento-demo.pages.dev/',
   fotolive: 'https://fotolive.com.ar/',
+  drito: 'https://drito.com.ar/',
+  damecancha: 'https://damecancha.com.ar/',
+  capacita: 'https://capacita-t.dcweb-dev.com.ar/',
 }
 
 const invitationFeatures = [
@@ -143,6 +147,7 @@ const projects = [
     featured: true,
     cover: dritoReportes,
     images: [dritoReportes, dritoCaja, dritoCuentas, dritoRobot, dritoMarca],
+    liveUrl: PRODUCT_LINKS.drito,
     video: '/videos/drito-demo.mp4',
     summary:
       'Sistema de gestión para centralizar ventas, caja, stock, clientes, proveedores, cuentas corrientes y análisis financiero desde un solo lugar.',
@@ -190,29 +195,57 @@ const projects = [
     technologies: ['React', 'JavaScript', 'IA aplicada', 'Diseño responsive', 'Experiencia en tiempo real'],
   },
   {
-    id: 'turnofacil',
-    title: 'TurnoFácil',
-    category: 'Sistema de turnos para comercios',
-    status: 'Demo comercial en local',
+    id: 'capacita-t',
+    title: 'Capacita-T',
+    category: 'Plataforma de capacitación empresarial',
+    status: 'Demo funcional',
     featured: true,
-    cover: turnofacilServicios,
-    images: [turnofacilServicios, turnofacilFecha],
+    cover: capacitaCover,
+    images: [capacitaCover],
+    liveUrl: PRODUCT_LINKS.capacita,
+    video: '/videos/capacita-t-reel.mp4',
     summary:
-      'Turnero online adaptable a barberías, peluquerías, centros de estética y otros negocios que trabajan con reservas.',
+      'Plataforma para crear capacitaciones, asignarlas a empleados, evaluar conocimientos y consultar resultados desde un único panel.',
     description: [
-      'TurnoFácil es una demostración comercial creada para mostrar cómo un negocio puede reemplazar los mensajes de ida y vuelta por un proceso de reserva simple y ordenado.',
-      'El cliente puede elegir un servicio, seleccionar al profesional, consultar fechas y horarios disponibles y completar sus datos para confirmar el turno desde el celular o la computadora.',
-      'La propuesta incluye un panel para el comercio y está preparada para evolucionar hacia una conexión con respuestas automáticas de WhatsApp y una base de datos en Supabase. El diseño puede personalizarse para diferentes marcas y rubros.',
+      'Capacita-T simplifica la capacitación interna de equipos mediante una experiencia online clara para empleados y administradores.',
+      'El administrador puede crear una capacitación, incorporar material en video, definir una evaluación, establecer el período disponible y asignarla a empleados específicos.',
+      'Cada participación queda registrada y el panel central permite consultar pendientes, resultados, promedios y respuestas individuales para realizar el seguimiento.',
     ],
     highlights: [
-      'Selección de servicio y profesional',
-      'Calendario y horarios disponibles',
-      'Bloqueo de turnos ocupados',
-      'Panel de gestión para el comercio',
-      'Diseño adaptable a cada rubro',
-      'Preparado para WhatsApp y Supabase',
+      'Creación y asignación de capacitaciones',
+      'Contenido en video y evaluaciones',
+      'Períodos de disponibilidad',
+      'Seguimiento por empleado',
+      'Resultados y respuestas individuales',
+      'Panel administrador centralizado',
     ],
-    technologies: ['React', 'JavaScript', 'CSS', 'Diseño responsive', 'Supabase'],
+    technologies: ['React', 'JavaScript', 'Vite', 'Diseño responsive', 'UX empresarial'],
+  },  
+  {
+    id: 'damecancha',
+    title: 'DameCancha',
+    category: 'Plataforma Full Stack colaborativa',
+    status: 'Proyecto académico en equipo',
+    featured: true,
+    cover: canchaReserva,
+    images: [canchaReserva, canchaConfirmacion, canchaClub],
+    liveUrl: PRODUCT_LINKS.damecancha,
+    summary:
+      'Plataforma de reservas deportivas que conecta usuarios y clubes, centralizando turnos, pagos, ubicaciones y administración.',
+    description: [
+      'DameCancha es una plataforma multideporte desarrollada de manera colaborativa para simplificar la reserva de turnos deportivos y la gestión cotidiana de los clubes.',
+      'El usuario selecciona un deporte y la plataforma filtra los clubes que ofrecen esa disciplina. Luego puede elegir cancha, fecha y horario, confirmar el turno y optar por pagar mediante Mercado Pago o directamente en el club. La reserva también incluye un mapa con la ubicación para facilitar la llegada.',
+      'Desde el panel del propietario, el club puede concentrar reservas e ingresos diarios y mensuales en un solo lugar, administrar canchas, precios y disponibilidad, y gestionar torneos, entre otras funcionalidades.',
+    ],
+    highlights: [
+      'Filtros por deporte y clubes compatibles',
+      'Reserva por cancha, fecha y horario',
+      'Pago online o presencial',
+      'Mapa con ubicación del club',
+      'Panel de gestión para propietarios',
+      'Administración de canchas, ingresos y torneos',
+    ],
+    technologies: ['React', 'NestJS', 'TypeScript', 'Base de datos', 'Git y GitHub'],
   },
   {
     id: 'trama-nido',
@@ -240,32 +273,32 @@ const projects = [
     ],
     technologies: ['React', 'Supabase', 'JavaScript', 'CSS', 'E-commerce'],
   },
-  {
-    id: 'canchasya',
-    title: 'CanchasYa!',
-    category: 'Plataforma Full Stack colaborativa',
-    status: 'Proyecto académico en equipo',
+    {
+    id: 'turnofacil',
+    title: 'TurnoFácil',
+    category: 'Sistema de turnos para comercios',
+    status: 'Demo comercial en local',
     featured: true,
-    cover: canchaReserva,
-    images: [canchaReserva, canchaConfirmacion, canchaClub],
+    cover: turnofacilServicios,
+    images: [turnofacilServicios, turnofacilFecha],
     summary:
-      'Plataforma de reservas deportivas que conecta usuarios y clubes, centralizando turnos, pagos, ubicaciones y administración.',
+      'Turnero online adaptable a barberías, peluquerías, centros de estética y otros negocios que trabajan con reservas.',
     description: [
-      'CanchasYa! fue desarrollada de manera colaborativa para simplificar la reserva de turnos deportivos y la gestión cotidiana de los clubes.',
-      'El usuario selecciona un deporte y la plataforma filtra los clubes que ofrecen esa disciplina. Luego puede elegir cancha, fecha y horario, confirmar el turno y optar por pagar mediante Mercado Pago o directamente en el club. La reserva también incluye un mapa con la ubicación para facilitar la llegada.',
-      'Desde el panel del propietario, el club puede concentrar reservas e ingresos diarios y mensuales en un solo lugar, administrar canchas, precios y disponibilidad, y gestionar torneos, entre otras funcionalidades.',
+      'TurnoFácil es una demostración comercial creada para mostrar cómo un negocio puede reemplazar los mensajes de ida y vuelta por un proceso de reserva simple y ordenado.',
+      'El cliente puede elegir un servicio, seleccionar al profesional, consultar fechas y horarios disponibles y completar sus datos para confirmar el turno desde el celular o la computadora.',
+      'La propuesta incluye un panel para el comercio y está preparada para evolucionar hacia una conexión con respuestas automáticas de WhatsApp y una base de datos en Supabase. El diseño puede personalizarse para diferentes marcas y rubros.',
     ],
     highlights: [
-      'Filtros por deporte y clubes compatibles',
-      'Reserva por cancha, fecha y horario',
-      'Pago online o presencial',
-      'Mapa con ubicación del club',
-      'Panel de gestión para propietarios',
-      'Administración de canchas, ingresos y torneos',
+      'Selección de servicio y profesional',
+      'Calendario y horarios disponibles',
+      'Bloqueo de turnos ocupados',
+      'Panel de gestión para el comercio',
+      'Diseño adaptable a cada rubro',
+      'Preparado para WhatsApp y Supabase',
     ],
-    technologies: ['React', 'NestJS', 'TypeScript', 'Base de datos', 'Git y GitHub'],
+    technologies: ['React', 'JavaScript', 'CSS', 'Diseño responsive', 'Supabase'],
   },
-  {
+    {
     id: 'ctrlcash',
     title: 'Ctrl Cash',
     category: 'Aplicación de finanzas familiares',
@@ -459,6 +492,23 @@ function App() {
   }, [selectedProject])
 
   useEffect(() => {
+    const elements = document.querySelectorAll('.service-card, .project-card, .invitation-demo-card, .section-heading, .institutional-title')
+    elements.forEach((element) => element.classList.add('reveal-item'))
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12 })
+
+    elements.forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         setSelectedProject(null)
@@ -519,10 +569,10 @@ function App() {
             <div className="hero-copy">
               <span className="eyebrow">Desarrollador Web Full Stack</span>
               <h1>
-                Ideas que se transforman en <span>soluciones digitales reales.</span>
+                Tu idea puede convertirse en <span>una solución digital que trabaje por vos.</span>
               </h1>
               <p>
-                Desarrollo sitios web y aplicaciones modernas para profesionales, emprendimientos y pequeños negocios, combinando diseño, funcionalidad y atención personalizada.
+                Diseño y desarrollo sitios, sistemas y experiencias web para profesionales, emprendimientos y empresas que necesitan mostrar mejor lo que hacen, ordenar procesos y crecer online.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#proyectos">
