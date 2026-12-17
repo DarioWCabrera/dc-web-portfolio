@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
 import logo from './assets/logo-dc-web.png'
-import workspace from './assets/dario-workspace.jpg'
+import heroPortrait from './assets/hero-retrato-dc-web.webp'
+import portrait from './assets/dario-retrato.webp'
 
 import turnofacilServicios from './assets/turnofacil-servicios.webp'
 import turnofacilFecha from './assets/turnofacil-fecha.webp'
@@ -46,9 +47,22 @@ import invitationClari from './assets/invitation-clari.jpg'
 import invitationWedding from './assets/invitation-wedding.png'
 import capacitaCover from './assets/capacita-t-cover.png'
 
+import famiaFamilia from './assets/famia-familia.webp'
+import famiaLogo from './assets/famia-logo.webp'
+import famiaCalendario from './assets/famia-calendario.webp'
+import rantimWeb from './assets/rantim-web.webp'
+import rantimLogo from './assets/rantim-logo.webp'
+import rantimBanner from './assets/rantim-banner.webp'
+import styWeb from './assets/sty-web.webp'
+import stySolar from './assets/sty-solar.webp'
+import styServicios from './assets/sty-servicios.webp'
+import styCotizacion from './assets/sty-cotizacion.webp'
+import rodarWeb from './assets/rodar-web.webp'
+import rodarCatalogo from './assets/rodar-catalogo.webp'
+
 const CONTACT = {
-  whatsapp: 'https://wa.me/5492983419423?text=Hola%20Dario%2C%20vi%20tu%20portfolio%20de%20DC%20Web%20y%20quisiera%20consultarte%20por%20una%20p%C3%A1gina%20web.',
-  email: 'mailto:dariowcabrera@gmail.com',
+  whatsapp: `https://wa.me/5492983419423?text=${encodeURIComponent('¡Hola Darío! Visité tu página de DC Web y me gustaría conocer más sobre las soluciones digitales que ofrecés para mi negocio.')}`,
+  email: 'mailto:contacto@dcweb-dev.com.ar',
   linkedin: 'https://www.linkedin.com/in/dario-cabrera3105',
   github: 'https://github.com/DarioWCabrera',
   instagram: 'https://www.instagram.com/dariocabrera.dev',
@@ -220,7 +234,7 @@ const projects = [
       'Panel administrador centralizado',
     ],
     technologies: ['React', 'JavaScript', 'Vite', 'Diseño responsive', 'UX empresarial'],
-  },  
+  },
   {
     id: 'damecancha',
     title: 'DameCancha',
@@ -273,7 +287,7 @@ const projects = [
     ],
     technologies: ['React', 'Supabase', 'JavaScript', 'CSS', 'E-commerce'],
   },
-    {
+  {
     id: 'turnofacil',
     title: 'TurnoFácil',
     category: 'Sistema de turnos para comercios',
@@ -298,7 +312,7 @@ const projects = [
     ],
     technologies: ['React', 'JavaScript', 'CSS', 'Diseño responsive', 'Supabase'],
   },
-    {
+  {
     id: 'ctrlcash',
     title: 'Ctrl Cash',
     category: 'Aplicación de finanzas familiares',
@@ -434,6 +448,57 @@ const projects = [
   },
 
 ]
+
+const developmentProjects = [
+  {
+    cover: famiaFamilia, images: [famiaFamilia, famiaCalendario, famiaLogo],
+    id: 'famia', title: 'FamIA', category: 'Asistente familiar con IA', status: 'En desarrollo',
+    initials: 'F', accent: '#8dbfe8', tagline: 'Tu familia, organizada',
+    summary: 'Asistente familiar por WhatsApp para transformar mensajes y audios en tareas, eventos y recordatorios compartidos.',
+    description: ['FamIA busca simplificar la organización familiar mediante un calendario compartido y un asistente conectado a WhatsApp.', 'El proyecto está en fase de desarrollo y pruebas de integración. La experiencia prevista incluye interpretar mensajes y audios, asignar responsables y enviar recordatorios.'],
+    highlights: ['Calendario familiar compartido', 'Interpretación de mensajes y audios', 'Asignación de responsables', 'Recordatorios por WhatsApp'],
+    technologies: ['React', 'NestJS', 'TypeScript', 'PostgreSQL'],
+  },
+  {
+    cover: rantimWeb, images: [rantimWeb, rantimBanner, rantimLogo], liveUrl: 'https://www.rantim.com.ar/',
+    id: 'rantim', title: 'RanTim', category: 'Entrenamiento deportivo', status: 'En desarrollo',
+    initials: 'R', accent: '#55b7ff', tagline: 'Entrenadores y atletas, conectados',
+    summary: 'Plataforma para planificar entrenamientos, registrar actividades y seguir la evolución de cada atleta.',
+    description: ['RanTim está pensado para conectar a entrenadores y atletas mediante rutinas personalizadas y un calendario flexible.', 'La integración bidireccional con Garmin forma parte del objetivo del proyecto y aún requiere validación.'],
+    highlights: ['Planificación de rutinas', 'Calendario flexible', 'Seguimiento de actividades', 'Integración Garmin prevista'],
+    technologies: ['React', 'NestJS', 'PostgreSQL'],
+  },
+  {
+    cover: styWeb, images: [styWeb, stySolar, styServicios, styCotizacion], liveUrl: 'https://sty-web.pages.dev/',
+    id: 'energia-solar', title: 'STY — Perforaciones y Energía', category: 'Herramienta comercial', status: 'En desarrollo',
+    initials: 'S', accent: '#ffcb75', tagline: 'Cotizaciones más simples',
+    summary: 'Plataforma de cotización online para energía solar, perforaciones, agua y electricidad, con estimaciones orientativas según el proyecto.',
+    description: ['STY reúne un simulador solar y un cotizador de servicios técnicos. El visitante selecciona el tipo de proyecto o uno o varios trabajos, completa sus datos y obtiene una estimación orientativa. La empresa revisa la solicitud y confirma el presupuesto definitivo.'],
+    highlights: ['Simulador de energía solar', 'Cotizador de servicios múltiples', 'Estimaciones automáticas orientativas', 'Solicitudes de presupuesto centralizadas'],
+    technologies: [],
+  },
+  {
+    cover: rodarWeb, images: [rodarWeb, rodarCatalogo], video: '/videos/rodar-demo.mp4',
+    id: 'rodar', title: 'RODAR', category: 'Solución digital para gomerías', status: 'Demo en desarrollo',
+    initials: 'R', accent: '#a3b8d7', tagline: 'Neumáticos y servicios',
+    summary: 'Propuesta comercial para presentar neumáticos y servicios de una gomería mediante una experiencia digital adaptable.',
+    description: ['RODAR es una demo comercial para gomerías con catálogo multimarca, búsqueda por medida o vehículo, filtros, comparación de productos y carrito. Incluye una propuesta de turnos y un panel demo. Los precios, la financiación y Mercado Pago se presentan con fines demostrativos.'],
+    highlights: ['Catálogo multimarca', 'Filtros por vehículo, marca y medida', 'Comparación de neumáticos', 'Carrito de compras', 'Turnos y panel demo'],
+    technologies: [],
+    demoUrl: 'https://rodar-demo.dariowcabrera.workers.dev/',
+  },
+]
+
+function DevelopmentCover({ project }) {
+  return (
+    <div className="development-cover" style={{ '--project-accent': project.accent }}>
+      <span className="development-cover-label">DC Web / Proyecto en desarrollo</span>
+      <span className="development-mark" aria-hidden="true">{project.initials}</span>
+      <strong>{project.title}</strong>
+      <span className="development-tagline">{project.tagline}</span>
+    </div>
+  )
+}
 
 const technologies = [
   'HTML5',
@@ -591,7 +656,7 @@ function App() {
 
             <div className="hero-visual" aria-label="Presentación visual de DC Web">
               <div className="hero-logo-card">
-                <img src={logo} alt="DC Web" />
+                <img src={heroPortrait} alt="Darío Cabrera — DC Web, soluciones digitales para tu negocio" />
               </div>
               <div className="floating-card floating-card-top">
                 <span className="floating-dot" />
@@ -771,13 +836,34 @@ function App() {
                 </article>
               ))}
             </div>
+            <div className="institutional-title development-heading">
+              <span className="eyebrow">Laboratorio DC Web</span>
+              <h3>Proyectos en desarrollo.</h3>
+              <p>Nuevas soluciones que estoy construyendo, explorando y validando. Conocé sus objetivos y las funcionalidades previstas.</p>
+            </div>
+            <div className="development-grid">
+              {developmentProjects.map((project) => (
+                <article className="project-card development-card" key={project.id}>
+                  <button className="project-image-button development-preview" type="button" onClick={() => openProject(project)} aria-label={`Conocer ${project.title}`}>
+                    {project.cover ? <><img src={project.cover} alt={`Vista previa de ${project.title}`} loading="lazy" /><span className="image-overlay">Explorar proyecto</span></> : <DevelopmentCover project={project} />}
+                  </button>
+                  <div className="project-content">
+                    <div className="project-meta"><span>{project.category}</span><span className="status-badge development-status">{project.status}</span></div>
+                    <h3>{project.title}</h3>
+                    <p>{project.summary}</p>
+                    <div className="project-actions">
+                      <button className="text-button" type="button" onClick={() => openProject(project)}>Conocer el proyecto <ArrowIcon /></button>
+                      {project.liveUrl && <a className="project-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">Visitar web <ExternalIcon /></a>}
+                      {project.demoUrl && <a className="project-live-link" href={project.demoUrl} target="_blank" rel="noreferrer">Ver demo <ExternalIcon /></a>}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="about-section" id="sobre-mi">
-          <div className="about-image" role="img" aria-label="Espacio de trabajo de Dario Cabrera, con código y CanchasYa en pantalla" style={{ backgroundImage: `url(${workspace})` }}>
-            <div className="about-overlay" />
-          </div>
           <div className="container about-content-wrap">
             <div className="about-content">
               <span className="eyebrow eyebrow-light">Sobre mí</span>
@@ -800,6 +886,10 @@ function App() {
                 </a>
               </div>
             </div>
+            <figure className="about-portrait">
+              <div className="about-portrait-frame"><img src={portrait} alt="Retrato profesional de Dario Cabrera" loading="lazy" width="1101" height="1376" /></div>
+              <figcaption><strong>Dario Cabrera</strong><span>Desarrollador Web Full Stack · DC Web</span></figcaption>
+            </figure>
           </div>
         </section>
 
@@ -834,7 +924,13 @@ function App() {
                 Escribirme por WhatsApp <ArrowIcon />
               </a>
               <div className="contact-links">
-                <a href={CONTACT.email}>Correo</a>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=contacto@dcweb-dev.com.ar&su=Consulta%20DC%20Web"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Correo
+                </a>
                 <a href={CONTACT.instagram} target="_blank" rel="noreferrer">Instagram</a>
                 <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
                 <a href={CONTACT.github} target="_blank" rel="noreferrer">GitHub</a>
@@ -866,9 +962,9 @@ function App() {
             <button className="modal-close" type="button" onClick={() => setSelectedProject(null)} aria-label="Cerrar detalle del proyecto">×</button>
             <div className="modal-gallery">
               <div className="modal-main-image">
-                <img src={selectedProject.images[activeImage]} alt={`Captura ${activeImage + 1} de ${selectedProject.title}`} />
+                {selectedProject.images?.length ? <img src={selectedProject.images[activeImage]} alt={`Captura ${activeImage + 1} de ${selectedProject.title}`} /> : <DevelopmentCover project={selectedProject} />}
               </div>
-              {selectedProject.images.length > 1 && (
+              {selectedProject.images?.length > 1 && (
                 <div className="modal-thumbnails">
                   {selectedProject.images.map((image, index) => (
                     <button
@@ -886,7 +982,7 @@ function App() {
               {selectedProject.video && (
                 <div className="modal-video-block">
                   <span className="modal-video-label">Presentación del proyecto</span>
-                  <video className="modal-video" controls preload="metadata" playsInline>
+                  <video key={selectedProject.video} className="modal-video" controls preload="none" playsInline>
                     <source src={selectedProject.video} type="video/mp4" />
                     Tu navegador no puede reproducir este video.
                   </video>
@@ -900,7 +996,7 @@ function App() {
               </div>
               <h2 id="modal-project-title">{selectedProject.title}</h2>
               {selectedProject.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <h3>Funcionalidades destacadas</h3>
+              <h3>{selectedProject.initials ? 'Objetivos y funcionalidades previstas' : 'Funcionalidades destacadas'}</h3>
               <ul className="highlight-list">
                 {selectedProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
               </ul>
@@ -908,12 +1004,13 @@ function App() {
                 {selectedProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}
               </div>
               <div className="modal-actions">
+                {selectedProject.demoUrl && <a className="button button-primary modal-cta" href={selectedProject.demoUrl} target="_blank" rel="noreferrer">Abrir demo <ExternalIcon /></a>}
                 {selectedProject.liveUrl && (
                   <a className="button button-primary modal-cta" href={selectedProject.liveUrl} target="_blank" rel="noreferrer">
                     Visitar sitio publicado <ExternalIcon />
                   </a>
                 )}
-                <a className={`button modal-cta ${selectedProject.liveUrl ? 'button-outline-dark' : 'button-primary'}`} href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
+                <a className={`button modal-cta ${(selectedProject.liveUrl || selectedProject.demoUrl) ? 'button-outline-dark' : 'button-primary'}`} href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
                   Consultar por uno similar <ArrowIcon />
                 </a>
               </div>

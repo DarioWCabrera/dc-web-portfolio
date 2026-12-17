@@ -1919,3 +1919,68 @@ body { background: #f5f8fc; }
   .hero-logo-card, .floating-card-top, .floating-card-bottom { animation: none; }
   .reveal-item { opacity: 1; transform: none; transition: none; }
 }
+
+/* Retrato profesional y laboratorio de proyectos */
+.about-section {
+  min-height: 0;
+  background: radial-gradient(ellipse at 83% 38%, #163b61 0%, transparent 46%), linear-gradient(135deg, #061126, #0b2447);
+}
+.about-content-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr);
+  gap: clamp(32px, 7vw, 94px);
+  min-height: 0;
+  padding-block: 95px;
+  align-items: center;
+}
+.about-content { max-width: none; padding: 0; }
+.about-portrait { margin: 0; width: min(100%, 355px); justify-self: center; text-align: center; }
+.about-portrait-frame { padding: 10px; border: 1px solid #52789b; border-radius: 32px; background: #ffffff0d; box-shadow: 0 28px 70px #0005; }
+.about-portrait-frame img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border-radius: 23px; }
+.about-portrait figcaption { display: grid; gap: 7px; padding-top: 20px; }
+.about-portrait figcaption strong { font-size: 1.3rem; color: white; }
+.about-portrait figcaption span { color: #b8cce5; font-size: .85rem; }
+.development-heading { margin-top: 90px; }
+.development-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.development-preview { min-height: 218px; }
+.development-preview::after { display: none; }
+.development-cover { display: flex; min-height: 218px; width: 100%; height: 100%; flex-direction: column; align-items: flex-start; justify-content: center; padding: 28px; gap: 11px; text-align: left; color: #fff; background: radial-gradient(ellipse at 95% 0%, #244c76, transparent 75%), #0b1b35; }
+.development-cover-label { color: #b5cce7; font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
+.development-mark { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 13px; color: var(--project-accent); border: 1px solid currentColor; font-weight: 800; font-size: 1.35rem; }
+.development-cover strong { color: #fff; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.15; overflow-wrap: anywhere; }
+.development-tagline { color: var(--project-accent); font-size: .9rem; }
+.development-card .development-status { color: #23538a; background: #e4efff; border-color: #d5e5fc; max-width: 48%; }
+.development-card .project-meta > span:first-child { max-width: 52%; }
+.modal-main-image:has(.development-cover) { min-height: 280px; }
+.development-preview:focus-visible { outline: 3px solid #1598ff; outline-offset: -4px; }
+@media (max-width: 900px) {
+  .about-content-wrap { grid-template-columns: 1fr; padding-block: 70px; gap: 38px; }
+  .about-portrait { grid-row: 1; width: min(75%, 290px); }
+}
+@media (max-width: 620px) {
+  .development-grid { grid-template-columns: 1fr; gap: 20px; }
+  .about-content-wrap { padding-block: 55px; }
+  .development-heading { margin-top: 65px; }
+}
+
+/* Portadas reales del laboratorio */
+.development-preview:has(img) { height: clamp(220px, 28vw, 310px); background: #edf4fa; }
+.development-preview:has(img)::after { display: block; }
+.development-preview img { object-position: center top; }
+.development-card .project-actions { flex-wrap: wrap; }
+
+/* Retrato circular de la portada */
+.hero-logo-card {
+  border-radius: 50%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.hero-logo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
