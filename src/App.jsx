@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
 import logo from './assets/logo-dc-web.png'
@@ -60,9 +60,16 @@ import styCotizacion from './assets/sty-cotizacion.webp'
 import rodarWeb from './assets/rodar-web.webp'
 import rodarCatalogo from './assets/rodar-catalogo.webp'
 
+const EMAIL = 'contacto@dcweb-dev.com.ar'
+const whatsappFor = (message) => `https://wa.me/5492983419423?text=${encodeURIComponent(message)}`
+const track = (event, params = {}) => {
+  if (typeof window.gtag === 'function') window.gtag('event', event, params)
+}
+
 const CONTACT = {
   whatsapp: `https://wa.me/5492983419423?text=${encodeURIComponent('¡Hola Darío! Visité tu página de DC Web y me gustaría conocer más sobre las soluciones digitales que ofrecés para mi negocio.')}`,
-  email: 'mailto:contacto@dcweb-dev.com.ar',
+  email: `mailto:${EMAIL}?subject=Consulta%20DC%20Web`,
+  gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=Consulta%20DC%20Web`,
   linkedin: 'https://www.linkedin.com/in/dario-cabrera3105',
   github: 'https://github.com/DarioWCabrera',
   instagram: 'https://www.instagram.com/dariocabrera.dev',
@@ -120,37 +127,44 @@ const invitationDemos = [
 ]
 
 const services = [
-  {
-    icon: '01',
-    title: 'Sitios web profesionales',
-    text: 'Páginas claras, modernas y pensadas para transmitir confianza desde el primer contacto.',
-  },
-  {
-    icon: '02',
-    title: 'Aplicaciones web',
-    text: 'Herramientas con lógica, usuarios, datos y funcionalidades adaptadas a una necesidad real.',
-  },
-  {
-    icon: '03',
-    title: 'Diseño responsive',
-    text: 'Experiencias que se adaptan correctamente a celulares, tablets y computadoras.',
-  },
-  {
-    icon: '04',
-    title: 'WhatsApp y redes',
-    text: 'Integración de canales de contacto para que tus clientes puedan comunicarse fácilmente.',
-  },
-  {
-    icon: '05',
-    title: 'Dominio y publicación',
-    text: 'Configuración del dominio, despliegue del sitio y acompañamiento durante la puesta online.',
-  },
-  {
-    icon: '06',
-    title: 'Mantenimiento web',
-    text: 'Actualizaciones de contenido, imágenes, enlaces y mejoras según evolucione tu proyecto.',
-  },
+  { icon: 'web', title: 'Desarrollo web profesional', text: 'Sitios institucionales, landing pages y páginas comerciales que muestran tu actividad y facilitan el contacto.' },
+  { icon: 'dashboard', title: 'Sistemas de gestión', text: 'Centralizá ventas, stock, clientes, cotizaciones y otras tareas de administración en una misma plataforma.' },
+  { icon: 'automation', title: 'Automatización de procesos', text: 'Agendas, reservas, recordatorios y flujos de trabajo para reducir tareas repetitivas y ahorrar tiempo.' },
+  { icon: 'ai', title: 'Inteligencia artificial aplicada', text: 'Asistentes inteligentes, interpretación de mensajes y audios e integraciones adaptadas a tu negocio.' },
+  { icon: 'shop', title: 'Tiendas online y catálogos', text: 'Mostrá tus productos, recibí pedidos y administrá el contenido de tu tienda desde un panel privado.' },
+  { icon: 'app', title: 'Aplicaciones a medida', text: 'Plataformas con usuarios, datos y funcionalidades específicas para resolver necesidades reales.' },
 ]
+
+const industries = [
+  ['Barberías y estética', 'Turnos online y agendas automáticas', 'automation'],
+  ['Comercios', 'Ventas, caja, stock y clientes', 'dashboard'],
+  ['Transporte y logística', 'Control de viajes, flotas y documentación', 'truck'],
+  ['Profesionales independientes', 'Web profesional y canales de contacto', 'web'],
+  ['Gomerías y talleres', 'Catálogos, cotizaciones y turnos', 'app'],
+  ['Clubes deportivos', 'Reservas y administración', 'automation'],
+  ['Empresas', 'Automatización de tareas y asistentes con IA', 'ai'],
+  ['Emprendimientos', 'Tiendas online y catálogos autoadministrables', 'shop'],
+]
+
+const workSteps = [
+  ['Conversamos', 'Conozco tu actividad, tus objetivos y los problemas que querés resolver.'],
+  ['Definimos la solución', 'Acordamos funcionalidades, alcance, presupuesto y plazos.'],
+  ['Desarrollo y pruebas', 'Construyo la solución y revisamos juntos su funcionamiento.'],
+  ['Publicación y acompañamiento', 'Ponemos el proyecto en marcha y acordamos el soporte que necesitás.'],
+]
+
+function ServiceIcon({ type }) {
+  const paths = {
+    web: 'M3 5h18v14H3z M3 9h18 M6 7h.01 M9 7h.01',
+    dashboard: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+    automation: 'M5 4h5v5H5z M14 15h5v5h-5z M7.5 9v8H14 M12 6h7v6 M16 9l3 3 3-3',
+    ai: 'M12 3v4 M12 17v4 M3 12h4 M17 12h4 M5 5l3 3 M16 16l3 3 M19 5l-3 3 M8 16l-3 3 M12 8l1.3 2.7L16 12l-2.7 1.3L12 16l-1.3-2.7L8 12l2.7-1.3z',
+    shop: 'M3 4h2l2 11h12l2-8H6 M9 20h.01 M18 20h.01',
+    app: 'M7 3h10v18H7z M10 6h4 M11 18h2',
+    truck: 'M3 5h12v12H3z M15 10h4l3 4v3h-7 M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4 M18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
+  }
+  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[type]} /></svg>
+}
 
 const projects = [
   {
@@ -489,6 +503,46 @@ const developmentProjects = [
   },
 ]
 
+const allProjects = [...projects, ...developmentProjects]
+const spotlightIds = ['drito', 'fotolive', 'famia', 'rantim']
+const projectFilters = [
+  ['destacados', 'Destacados', spotlightIds],
+  ['todos', 'Todos', allProjects.map((project) => project.id)],
+  ['sistemas', 'Sistemas y automatización', ['drito', 'capacita-t', 'turnofacil', 'damecancha', 'energia-solar', 'famia']],
+  ['web', 'Sitios web', ['romina', 'mariela', 'jonathan', 'tecnoforza-web', 'tsi-tecnoforza', 'rodar', 'energia-solar']],
+  ['apps', 'Aplicaciones', ['drito', 'capacita-t', 'damecancha', 'ctrlcash', 'burning-fat', 'rantim', 'famia', 'fotolive', 'turnofacil']],
+  ['ia', 'Inteligencia artificial', ['famia', 'fotolive']],
+  ['tiendas', 'Tiendas y catálogos', ['trama-nido', 'tsi-tecnoforza', 'rodar']],
+  ['desarrollo', 'En desarrollo', developmentProjects.map((project) => project.id)],
+]
+
+function ProjectCard({ project, onOpen, spotlight }) {
+  return (
+    <article className={`project-card project-card-compact ${spotlight ? 'spotlight-card' : ''} ${project.id === 'drito' && spotlight ? 'spotlight-main' : ''}`}>
+      <button className="project-image-button" type="button" onClick={() => onOpen(project)} aria-label={`Ver detalles de ${project.title}`}>
+        {project.cover ? <img src={project.cover} alt={`Vista previa de ${project.title}`} loading="lazy" decoding="async" /> : <DevelopmentCover project={project} />}
+        <span className="image-overlay">Explorar proyecto</span>
+      </button>
+      <div className="project-content">
+        <div className="project-meta">
+          <span>{project.category}</span>
+          <span className={`status-badge ${project.initials ? 'development-status' : ''}`}>{project.status}</span>
+        </div>
+        <h3>{project.title}</h3>
+        <p>{project.summary}</p>
+        {project.technologies.length > 0 && <div className="project-tags">
+          {project.technologies.slice(0, 4).map((technology) => <span key={technology}>{technology}</span>)}
+        </div>}
+        <div className="project-actions compact-project-actions">
+          <button className="text-button" type="button" onClick={() => onOpen(project)}>Ver detalles <ArrowIcon /></button>
+          {project.liveUrl && <a className="project-live-link" data-project={project.id} href={project.liveUrl} target="_blank" rel="noreferrer">Ver sitio <ExternalIcon /></a>}
+          {project.demoUrl && <a className="project-live-link" data-project={project.id} href={project.demoUrl} target="_blank" rel="noreferrer">Ver demo <ExternalIcon /></a>}
+        </div>
+      </div>
+    </article>
+  )
+}
+
 function DevelopmentCover({ project }) {
   return (
     <div className="development-cover" style={{ '--project-accent': project.accent }}>
@@ -547,45 +601,78 @@ function App() {
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
 
-  const featuredProjects = useMemo(() => projects.filter((project) => project.featured), [])
+  const [filter, setFilter] = useState('destacados')
+  const [copyStatus, setCopyStatus] = useState('')
+  const modalRef = useRef(null)
+  const returnFocus = useRef(null)
+  const copyTimer = useRef(null)
+  const filterIds = projectFilters.find(([id]) => id === filter)[2]
+  const visibleProjects = filterIds.map((id) => allProjects.find((project) => project.id === id))
 
   useEffect(() => {
-    document.body.style.overflow = selectedProject ? 'hidden' : ''
+    if (!selectedProject) return
+    document.body.style.overflow = 'hidden'
+    const modal = modalRef.current
+    modal?.querySelector('.modal-close')?.focus()
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setSelectedProject(null)
+      if (event.key === 'Tab' && modal) {
+        const items = [...modal.querySelectorAll('button:not([disabled]), a[href], video[controls], [tabindex="0"]')]
+        const first = items[0], last = items[items.length - 1]
+        if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          event.preventDefault(); last?.focus()
+        } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+          event.preventDefault(); first?.focus()
+        }
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = ''
+      document.removeEventListener('keydown', onKeyDown)
+      returnFocus.current?.focus()
     }
   }, [selectedProject])
 
   useEffect(() => {
-    const elements = document.querySelectorAll('.service-card, .project-card, .invitation-demo-card, .section-heading, .institutional-title')
-    elements.forEach((element) => element.classList.add('reveal-item'))
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
-      })
-    }, { threshold: 0.12 })
-
-    elements.forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setSelectedProject(null)
+    const onClick = (event) => {
+      const link = event.target.closest?.('a[href]')
+      if (!link) return
+      const href = link.getAttribute('href') || ''
+      if (href.startsWith('https://wa.me/')) {
+        track('contact_click', { method: 'whatsapp', project_id: link.dataset.project || 'general', source_section: link.closest('section')?.id || 'navigation' })
+      } else if (href.startsWith('mailto:') || href.startsWith('https://mail.google.com/')) {
+        track('contact_click', { method: 'email' })
+      } else if (link.dataset.project) {
+        track('project_visit', { project_id: link.dataset.project })
       }
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('click', onClick)
+    return () => { document.removeEventListener('click', onClick); clearTimeout(copyTimer.current) }
   }, [])
 
   const openProject = (project) => {
+    returnFocus.current = document.activeElement
     setActiveImage(0)
     setSelectedProject(project)
+    track('project_open', { project_id: project.id })
+  }
+
+  const chooseFilter = (id) => {
+    setFilter(id)
+    track('portfolio_filter', { category: id })
+  }
+
+  const copyEmail = async () => {
+    clearTimeout(copyTimer.current)
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopyStatus('Correo copiado')
+      track('contact_click', { method: 'copy_email' })
+    } catch {
+      setCopyStatus('Seleccioná y copiá la dirección de correo.')
+    }
+    copyTimer.current = setTimeout(() => setCopyStatus(''), 4000)
   }
 
   const closeMenu = () => setMenuOpen(false)
@@ -607,16 +694,18 @@ function App() {
             type="button"
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={menuOpen}
+            aria-controls="main-navigation"
             onClick={() => setMenuOpen((value) => !value)}
           >
             <MenuIcon open={menuOpen} />
           </button>
 
-          <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Navegación principal">
+          <nav id="main-navigation" className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Navegación principal">
             <a href="#servicios" onClick={closeMenu}>Servicios</a>
-            <a href="#invitaciones" onClick={closeMenu}>Invitaciones digitales</a>
-            <a href={PRODUCT_LINKS.fotolive} target="_blank" rel="noreferrer" onClick={closeMenu}>FotoLive</a>
+            <a href="#soluciones" onClick={closeMenu}>Soluciones</a>
             <a href="#proyectos" onClick={closeMenu}>Proyectos</a>
+            <a href="#invitaciones" onClick={closeMenu}>Invitaciones</a>
+            <a href={PRODUCT_LINKS.fotolive} target="_blank" rel="noreferrer" onClick={closeMenu}>FotoLive</a>
             <a href="#sobre-mi" onClick={closeMenu}>Sobre mí</a>
             <a href="#contacto" onClick={closeMenu}>Contacto</a>
             <a className="nav-cta" href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
@@ -632,25 +721,25 @@ function App() {
           <div className="hero-glow hero-glow-two" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <span className="eyebrow">Desarrollador Web Full Stack</span>
+              <span className="eyebrow">Desarrollo web · Automatización · Inteligencia artificial</span>
               <h1>
-                Tu idea puede convertirse en <span>una solución digital que trabaje por vos.</span>
+                Tecnología que <span>trabaja para vos.</span>
               </h1>
               <p>
-                Diseño y desarrollo sitios, sistemas y experiencias web para profesionales, emprendimientos y empresas que necesitan mostrar mejor lo que hacen, ordenar procesos y crecer online.
+                Desarrollo sitios web, sistemas de gestión y herramientas inteligentes para que profesionales y empresas ahorren tiempo, automaticen tareas y hagan crecer su negocio.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#proyectos">
-                  Ver proyectos <ArrowIcon />
+                <a className="button button-primary" href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
+                  Hablemos de tu proyecto <ArrowIcon />
                 </a>
-                <a className="button button-secondary" href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
-                  Consultar por WhatsApp
+                <a className="button button-secondary" href="#proyectos">
+                  Ver mis trabajos
                 </a>
               </div>
               <div className="hero-stats" aria-label="Información profesional destacada">
                 <div><strong>Proyectos</strong><span>reales y en desarrollo</span></div>
                 <div><strong>Full Stack</strong><span>frontend y backend</span></div>
-                <div><strong>100%</strong><span>adaptado a celulares</span></div>
+                <div><strong>IA aplicada</strong><span>automatización e integraciones</span></div>
               </div>
             </div>
 
@@ -660,7 +749,7 @@ function App() {
               </div>
               <div className="floating-card floating-card-top">
                 <span className="floating-dot" />
-                Diseño responsive
+                Inteligencia artificial
               </div>
               <div className="floating-card floating-card-bottom">
                 <span className="code-mark">&lt;/&gt;</span>
@@ -674,19 +763,61 @@ function App() {
           <div className="container">
             <div className="section-heading">
               <span className="eyebrow">Servicios</span>
-              <h2>Una solución digital pensada para cada etapa de tu proyecto.</h2>
+              <h2>Soluciones digitales para hacer crecer tu negocio.</h2>
               <p>
-                Desde una web profesional para comenzar hasta una aplicación con funcionalidades específicas.
+                Desde tu primera página web hasta un sistema de gestión o una automatización a medida.
               </p>
             </div>
             <div className="services-grid">
               {services.map((service) => (
                 <article className="service-card" key={service.title}>
-                  <span className="service-number">{service.icon}</span>
+                  <span className="service-number"><ServiceIcon type={service.icon} /></span>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
                 </article>
               ))}
+            </div>
+            <p className="service-support">También te acompaño con diseño adaptable a celulares, publicación, dominio, integraciones y mantenimiento según el alcance acordado.</p>
+          </div>
+        </section>
+
+        <section className="section industry-section" id="soluciones">
+          <div className="container">
+            <div className="section-heading">
+              <span className="eyebrow">Soluciones por rubro</span>
+              <h2>¿Qué podemos solucionar en tu negocio?</h2>
+              <p>Elegí tu actividad y conversemos sobre cómo la tecnología puede ayudarte.</p>
+            </div>
+            <div className="industry-grid">
+              {industries.map(([name, solution, icon]) => (
+                <a className="industry-card" key={name} href={whatsappFor(`¡Hola Darío! Tengo una actividad de ${name.toLowerCase()} y me interesa conocer soluciones digitales para mi negocio.`)} target="_blank" rel="noreferrer">
+                  <span className="industry-icon"><ServiceIcon type={icon} /></span>
+                  <span><strong>{name}</strong><small>{solution}</small></span>
+                  <ArrowIcon />
+                </a>
+              ))}
+            </div>
+            <div className="industry-note">¿Tu rubro no está en la lista? <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">Contame qué necesitás <ArrowIcon /></a></div>
+          </div>
+        </section>
+
+        <section className="section projects-section" id="proyectos">
+          <div className="container">
+            <div className="section-heading projects-heading">
+              <div><span className="eyebrow">Portfolio</span><h2>De las ideas al software real.</h2></div>
+              <p>Sistemas, aplicaciones e iniciativas en desarrollo. Explorá los proyectos, sus funcionalidades y las soluciones que pueden inspirar el tuyo.</p>
+            </div>
+            <div className="portfolio-filters" role="group" aria-label="Filtrar proyectos">
+              {projectFilters.map(([id, label]) => (
+                <button key={id} type="button" className={`portfolio-filter ${filter === id ? 'is-active' : ''}`} aria-pressed={filter === id} onClick={() => chooseFilter(id)}>{label}</button>
+              ))}
+            </div>
+            <p className="portfolio-count" aria-live="polite">{visibleProjects.length} {visibleProjects.length === 1 ? 'proyecto' : 'proyectos'} · {filter === 'destacados' ? 'Selección destacada' : projectFilters.find(([id]) => id === filter)[1]}</p>
+            <div className="projects-showcase">
+              <div className={`portfolio-grid ${filter === 'destacados' ? 'portfolio-spotlight' : ''}`}>
+                {visibleProjects.map((project) => <ProjectCard key={project.id} project={project} onOpen={openProject} spotlight={filter === 'destacados'} />)}
+              </div>
+              {filter === 'destacados' && <div className="portfolio-more"><button className="button button-primary" type="button" onClick={() => chooseFilter('todos')}>Ver los {allProjects.length} proyectos <ArrowIcon /></button></div>}
             </div>
           </div>
         </section>
@@ -711,7 +842,7 @@ function App() {
                     rel="noreferrer"
                     aria-label={`Ver demo de ${demo.title}`}
                   >
-                    <img src={demo.cover} alt={`Vista previa de la invitación ${demo.title}`} />
+                    <img src={demo.cover} alt={`Vista previa de la invitación ${demo.title}`} loading="lazy" decoding="async" />
                     <span className="invitation-demo-overlay">
                       <small>{demo.label}</small>
                       <strong>{demo.title}</strong>
@@ -746,7 +877,7 @@ function App() {
               </div>
 
               <div className="invitation-actions">
-                <a className="button button-primary" href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
+                <a className="button button-primary" href={whatsappFor("¡Hola Darío! Me gustaría consultar por una invitación digital para mi evento.")} target="_blank" rel="noreferrer">
                   Quiero mi invitación
                 </a>
                 <a className="button invitation-secondary" href={PRODUCT_LINKS.oliviaInvitation} target="_blank" rel="noreferrer">
@@ -757,109 +888,18 @@ function App() {
           </div>
         </section>
 
-        <section className="section projects-section" id="proyectos">
+        <section className="section method-section" id="metodologia">
           <div className="container">
-            <div className="section-heading projects-heading">
-              <div>
-                <span className="eyebrow">Portfolio</span>
-                <h2>Proyectos que combinan diseño, lógica y necesidades reales.</h2>
-              </div>
-              <p>
-                Soluciones comerciales, aplicaciones completas, herramientas personales y sitios profesionales desarrollados para necesidades diferentes.
-              </p>
+            <div className="section-heading">
+              <span className="eyebrow">Cómo trabajo</span>
+              <h2>De tu idea a una solución real.</h2>
+              <p>Un proceso claro, con comunicación durante cada etapa.</p>
             </div>
-
-            <div className="projects-showcase">
-              <div className="featured-grid">
-                {featuredProjects.map((project) => (
-                  <article className="project-card project-card-featured" key={project.id}>
-                    <button className="project-image-button" type="button" onClick={() => openProject(project)} aria-label={`Ver detalles de ${project.title}`}>
-                      <img src={project.cover} alt={`Vista previa de ${project.title}`} />
-                      <span className="image-overlay">Explorar proyecto</span>
-                    </button>
-                    <div className="project-content">
-                      <div className="project-meta">
-                        <span>{project.category}</span>
-                        <span className="status-badge">{project.status}</span>
-                      </div>
-                      <h3>{project.title}</h3>
-                      <p>{project.summary}</p>
-                      <div className="project-tags">
-                        {project.technologies.slice(0, 4).map((technology) => (
-                          <span key={technology}>{technology}</span>
-                        ))}
-                      </div>
-                      <div className="project-actions">
-                        <button className="text-button" type="button" onClick={() => openProject(project)}>
-                          Conocer el proyecto <ArrowIcon />
-                        </button>
-                        {project.liveUrl && (
-                          <a className="project-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">
-                            Ver sitio <ExternalIcon />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="institutional-title">
-              <span className="eyebrow">Sitios profesionales y comerciales</span>
-              <h3>Proyectos reales, publicados y listos para visitar.</h3>
-              <p>Webs desarrolladas para profesionales y empresas, con identidad propia, dominio público y soluciones adaptadas a cada actividad.</p>
-            </div>
-
-            <div className="institutional-grid">
-              {projects.filter((project) => !project.featured).map((project) => (
-                <article className="project-card project-card-compact" key={project.id}>
-                  <button className="project-image-button" type="button" onClick={() => openProject(project)} aria-label={`Ver detalles de ${project.title}`}>
-                    <img src={project.cover} alt={`Vista previa de ${project.title}`} />
-                    <span className="image-overlay">Vista previa</span>
-                  </button>
-                  <div className="project-content">
-                    <span className="status-badge">{project.status}</span>
-                    <h3>{project.title}</h3>
-                    <p>{project.summary}</p>
-                    <div className="project-actions compact-project-actions">
-                      <button className="text-button" type="button" onClick={() => openProject(project)}>
-                        Ver detalles <ArrowIcon />
-                      </button>
-                      {project.liveUrl && (
-                        <a className="project-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">
-                          Visitar sitio <ExternalIcon />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
+            <ol className="method-grid">
+              {workSteps.map(([title, description], index) => (
+                <li key={title}><span className="method-step">{index + 1}</span><h3>{title}</h3><p>{description}</p></li>
               ))}
-            </div>
-            <div className="institutional-title development-heading">
-              <span className="eyebrow">Laboratorio DC Web</span>
-              <h3>Proyectos en desarrollo.</h3>
-              <p>Nuevas soluciones que estoy construyendo, explorando y validando. Conocé sus objetivos y las funcionalidades previstas.</p>
-            </div>
-            <div className="development-grid">
-              {developmentProjects.map((project) => (
-                <article className="project-card development-card" key={project.id}>
-                  <button className="project-image-button development-preview" type="button" onClick={() => openProject(project)} aria-label={`Conocer ${project.title}`}>
-                    {project.cover ? <><img src={project.cover} alt={`Vista previa de ${project.title}`} loading="lazy" /><span className="image-overlay">Explorar proyecto</span></> : <DevelopmentCover project={project} />}
-                  </button>
-                  <div className="project-content">
-                    <div className="project-meta"><span>{project.category}</span><span className="status-badge development-status">{project.status}</span></div>
-                    <h3>{project.title}</h3>
-                    <p>{project.summary}</p>
-                    <div className="project-actions">
-                      <button className="text-button" type="button" onClick={() => openProject(project)}>Conocer el proyecto <ArrowIcon /></button>
-                      {project.liveUrl && <a className="project-live-link" href={project.liveUrl} target="_blank" rel="noreferrer">Visitar web <ExternalIcon /></a>}
-                      {project.demoUrl && <a className="project-live-link" href={project.demoUrl} target="_blank" rel="noreferrer">Ver demo <ExternalIcon /></a>}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -869,10 +909,10 @@ function App() {
               <span className="eyebrow eyebrow-light">Sobre mí</span>
               <h2>Una nueva etapa construida con esfuerzo.</h2>
               <p>
-                Después de años trabajando en otro rubro, decidí apostar por un nuevo camino profesional. Estudié, aprendí, me equivoqué, volví a intentar y hoy soy <strong>Desarrollador Web Full Stack</strong>.
+                Después de años trabajando en el transporte, decidí apostar por un nuevo camino profesional. Estudié, aprendí, me equivoqué, volví a intentar y hoy soy <strong>Desarrollador Web Full Stack</strong>.
               </p>
               <p>
-                Cada proyecto representa mucho más que código: demuestra que nunca es tarde para aprender, reinventarse y construir nuevas oportunidades.
+                Mi experiencia en otro rubro me enseñó a mirar los problemas desde la realidad de quienes trabajan todos los días. Hoy combino esa experiencia con el desarrollo de software para construir herramientas útiles y seguir creciendo profesionalmente.
               </p>
               <blockquote>
                 “Transformar una idea en una solución real es lo que más me apasiona del desarrollo web.”
@@ -914,23 +954,25 @@ function App() {
           <div className="container contact-card">
             <div>
               <span className="eyebrow eyebrow-light">Contacto</span>
-              <h2>¿Tenés una idea o necesitás una página para tu actividad?</h2>
+              <h2>¿Qué podemos mejorar en tu negocio?</h2>
               <p>
-                Contame qué necesitás. Podemos conversar sobre el alcance, los tiempos y la mejor forma de llevar tu proyecto a internet.
+                Contame qué tareas querés simplificar, qué necesitás desarrollar o qué idea querés hacer realidad. Conversemos sobre la mejor solución para vos.
               </p>
             </div>
             <div className="contact-actions">
               <a className="button button-light contact-main" href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
                 Escribirme por WhatsApp <ArrowIcon />
               </a>
+              <div className="contact-email">
+                <span>{EMAIL}</span>
+                <div className="email-actions">
+                  <a href={CONTACT.gmail} target="_blank" rel="noopener noreferrer">Abrir Gmail</a>
+                  <a href={CONTACT.email}>Otra app de correo</a>
+                  <button type="button" onClick={copyEmail}>Copiar</button>
+                </div>
+                <span className="copy-status" role="status">{copyStatus}</span>
+              </div>
               <div className="contact-links">
-                <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=contacto@dcweb-dev.com.ar&su=Consulta%20DC%20Web"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Correo
-                </a>
                 <a href={CONTACT.instagram} target="_blank" rel="noreferrer">Instagram</a>
                 <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
                 <a href={CONTACT.github} target="_blank" rel="noreferrer">GitHub</a>
@@ -951,14 +993,14 @@ function App() {
       </footer>
 
       <a className="whatsapp-float" href={CONTACT.whatsapp} target="_blank" rel="noreferrer" aria-label="Consultar por WhatsApp">
-        <span>WA</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.6L3 21l1.6-4.7A8.6 8.6 0 1 1 20.5 11.8Z"/><path d="M9 7.7 7.8 8.5c-.7 1.4 1 4 2.6 5.5 1.5 1.4 4.1 2.6 5.4 1.6l.7-1.4-2.7-1.3-1 1c-1.6-.7-2.8-1.9-3.4-3.5l.9-1-1.3-1.7Z"/></svg>
       </a>
 
       {selectedProject && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setSelectedProject(null)
         }}>
-          <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+          <section ref={modalRef} className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
             <button className="modal-close" type="button" onClick={() => setSelectedProject(null)} aria-label="Cerrar detalle del proyecto">×</button>
             <div className="modal-gallery">
               <div className="modal-main-image">
@@ -972,7 +1014,7 @@ function App() {
                       key={`${selectedProject.id}-${index}`}
                       className={activeImage === index ? 'is-active' : ''}
                       onClick={() => setActiveImage(index)}
-                      aria-label={`Ver captura ${index + 1}`}
+                      aria-label={`Ver captura ${index + 1}`} aria-pressed={activeImage === index}
                     >
                       <img src={image} alt="" />
                     </button>
@@ -982,7 +1024,7 @@ function App() {
               {selectedProject.video && (
                 <div className="modal-video-block">
                   <span className="modal-video-label">Presentación del proyecto</span>
-                  <video key={selectedProject.video} className="modal-video" controls preload="none" playsInline>
+                  <video key={selectedProject.video} className="modal-video" controls preload="none" poster={selectedProject.cover} playsInline>
                     <source src={selectedProject.video} type="video/mp4" />
                     Tu navegador no puede reproducir este video.
                   </video>
@@ -1004,13 +1046,13 @@ function App() {
                 {selectedProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}
               </div>
               <div className="modal-actions">
-                {selectedProject.demoUrl && <a className="button button-primary modal-cta" href={selectedProject.demoUrl} target="_blank" rel="noreferrer">Abrir demo <ExternalIcon /></a>}
+                {selectedProject.demoUrl && <a className="button button-primary modal-cta" data-project={selectedProject.id} href={selectedProject.demoUrl} target="_blank" rel="noreferrer">Abrir demo <ExternalIcon /></a>}
                 {selectedProject.liveUrl && (
-                  <a className="button button-primary modal-cta" href={selectedProject.liveUrl} target="_blank" rel="noreferrer">
-                    Visitar sitio publicado <ExternalIcon />
+                  <a className="button button-primary modal-cta" data-project={selectedProject.id} href={selectedProject.liveUrl} target="_blank" rel="noreferrer">
+                    Visitar sitio <ExternalIcon />
                   </a>
                 )}
-                <a className={`button modal-cta ${(selectedProject.liveUrl || selectedProject.demoUrl) ? 'button-outline-dark' : 'button-primary'}`} href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
+                <a className={`button modal-cta ${(selectedProject.liveUrl || selectedProject.demoUrl) ? 'button-outline-dark' : 'button-primary'}`} data-project={selectedProject.id} href={whatsappFor(`¡Hola Darío! Vi el proyecto ${selectedProject.title} en DC Web y me interesa una solución similar para mi negocio.`)} target="_blank" rel="noreferrer">
                   Consultar por uno similar <ArrowIcon />
                 </a>
               </div>

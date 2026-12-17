@@ -70,3 +70,9 @@ a {
   color: #ffffff;
   background: #0b73ed;
 }
+
+/* Indicador claro de navegación por teclado */
+:focus-visible {
+  outline: 3px solid #258fea;
+  outline-offset: 4px;
+}
