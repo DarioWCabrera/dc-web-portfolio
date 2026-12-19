@@ -2088,3 +2088,43 @@ body { background: #f5f8fc; }
   .hero-stats div + div { padding-left: 8px; }
   .hero-stats strong { font-size: .98rem; }
 }
+
+
+/* RODAR Cinematic — galería y reel vertical, sin afectar otros proyectos. */
+.modal-gallery-rodar .modal-main-image {
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+}
+.modal-gallery-rodar .modal-main-image img {
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+.modal-gallery-rodar .modal-thumbnails {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: visible;
+}
+.modal-gallery-rodar .modal-thumbnails button {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  opacity: .78;
+}
+.modal-gallery-rodar .modal-thumbnails button.is-active {
+  opacity: 1;
+}
+.modal-gallery-rodar .modal-video-label {
+  color: #d0e2f7;
+}
+.modal-gallery-rodar .modal-video {
+  width: min(100%, 258px);
+  aspect-ratio: 9 / 16;
+  max-height: 460px;
+  margin-inline: auto;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  .modal-gallery-rodar .modal-video {
+    width: min(100%, 202px);
+    max-height: 360px;
+  }
+}

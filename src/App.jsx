@@ -57,8 +57,13 @@ import styWeb from './assets/sty-web.webp'
 import stySolar from './assets/sty-solar.webp'
 import styServicios from './assets/sty-servicios.webp'
 import styCotizacion from './assets/sty-cotizacion.webp'
-import rodarWeb from './assets/rodar-web.webp'
-import rodarCatalogo from './assets/rodar-catalogo.webp'
+import rodarInicio from './assets/rodar-cinematic-inicio.webp'
+import rodarAutos from './assets/rodar-cinematic-autos.webp'
+import rodarCamionetas from './assets/rodar-cinematic-camionetas.webp'
+import rodarCamiones from './assets/rodar-cinematic-camiones.webp'
+import rodarAgro from './assets/rodar-cinematic-agro.webp'
+import rodarProfesional from './assets/rodar-cinematic-profesional.webp'
+import rodarVideoPoster from './assets/rodar-cinematic-video-poster.webp'
 
 const EMAIL = 'contacto@dcweb-dev.com.ar'
 const whatsappFor = (message) => `https://wa.me/5492983419423?text=${encodeURIComponent(message)}`
@@ -492,12 +497,12 @@ const developmentProjects = [
     technologies: [],
   },
   {
-    cover: rodarWeb, images: [rodarWeb, rodarCatalogo], video: '/videos/rodar-demo.mp4',
-    id: 'rodar', title: 'RODAR', category: 'Solución digital para gomerías', status: 'Demo en desarrollo',
+    cover: rodarInicio, images: [rodarInicio, rodarAutos, rodarCamionetas, rodarCamiones, rodarAgro, rodarProfesional], video: '/videos/rodar-cinematic-reel.mp4', videoPoster: rodarVideoPoster,
+    id: 'rodar', title: 'RODAR', category: 'Solución digital para gomerías', status: 'Demo disponible',
     initials: 'R', accent: '#a3b8d7', tagline: 'Neumáticos y servicios',
-    summary: 'Propuesta comercial para presentar neumáticos y servicios de una gomería mediante una experiencia digital adaptable.',
-    description: ['RODAR es una demo comercial para gomerías con catálogo multimarca, búsqueda por medida o vehículo, filtros, comparación de productos y carrito. Incluye una propuesta de turnos y un panel demo. Los precios, la financiación y Mercado Pago se presentan con fines demostrativos.'],
-    highlights: ['Catálogo multimarca', 'Filtros por vehículo, marca y medida', 'Comparación de neumáticos', 'Carrito de compras', 'Turnos y panel demo'],
+    summary: 'Tienda demo de neumáticos con diseño cinematográfico, navegación interactiva y soluciones para autos, camionetas, transporte y agro.',
+    description: ['RODAR presenta una experiencia comercial de nueva generación para gomerías y negocios de neumáticos. Su identidad visual cinematográfica combina escenas de producto, imágenes de gran impacto y transiciones vinculadas al desplazamiento, con recorridos diferenciados para autos, camionetas, camiones y maquinaria agrícola.', 'La demo integra catálogo multimarca, búsqueda por medida o vehículo, filtros, comparación de neumáticos, carrito, turnos y cotizaciones para flotas y empresas. Todas las operaciones son simuladas: no se realizan cobros, envíos ni reservas reales.'],
+    highlights: ['Diseño cinematográfico y transiciones al hacer scroll', 'Experiencia por tipo de vehículo: autos, camionetas, camiones y agro', 'Catálogo multimarca y búsqueda por medida', 'Comparación de neumáticos y carrito demo', 'Turnos y panel de administración demo', 'Solicitudes de cotización para flotas y empresas'],
     technologies: [],
     demoUrl: 'https://rodar-demo.dariowcabrera.workers.dev/',
   },
@@ -1002,7 +1007,7 @@ function App() {
         }}>
           <section ref={modalRef} className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
             <button className="modal-close" type="button" onClick={() => setSelectedProject(null)} aria-label="Cerrar detalle del proyecto">×</button>
-            <div className="modal-gallery">
+            <div className={`modal-gallery ${selectedProject.id === 'rodar' ? 'modal-gallery-rodar' : ''}`}>
               <div className="modal-main-image">
                 {selectedProject.images?.length ? <img src={selectedProject.images[activeImage]} alt={`Captura ${activeImage + 1} de ${selectedProject.title}`} /> : <DevelopmentCover project={selectedProject} />}
               </div>
@@ -1024,7 +1029,7 @@ function App() {
               {selectedProject.video && (
                 <div className="modal-video-block">
                   <span className="modal-video-label">Presentación del proyecto</span>
-                  <video key={selectedProject.video} className="modal-video" controls preload="none" poster={selectedProject.cover} playsInline>
+                  <video key={selectedProject.video} className="modal-video" controls preload="none" poster={selectedProject.videoPoster || selectedProject.cover} playsInline>
                     <source src={selectedProject.video} type="video/mp4" />
                     Tu navegador no puede reproducir este video.
                   </video>
@@ -1038,7 +1043,7 @@ function App() {
               </div>
               <h2 id="modal-project-title">{selectedProject.title}</h2>
               {selectedProject.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <h3>{selectedProject.initials ? 'Objetivos y funcionalidades previstas' : 'Funcionalidades destacadas'}</h3>
+              <h3>{selectedProject.initials && selectedProject.id !== 'rodar' ? 'Objetivos y funcionalidades previstas' : 'Funcionalidades destacadas'}</h3>
               <ul className="highlight-list">
                 {selectedProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
               </ul>
